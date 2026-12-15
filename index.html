@@ -327,10 +327,78 @@
   .maint-read .week small{font-size:.45em;color:var(--muted);letter-spacing:.1em}
   .maint-read p{margin:0;color:var(--ivory-dim);font-size:15px}
   .maint-read p b{color:var(--gold-bright)}
+  .sub .drag-em{color:var(--gold-bright);font-weight:700}
   .maint-slider{margin-top:24px}
-  .maint-slider label{display:block;font-size:13px;color:var(--muted);letter-spacing:.14em;margin-bottom:8px}
-  .maint-slider input[type="range"]{width:100%;accent-color:var(--gold);height:36px;cursor:pointer}
+  .maint-slider-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .maint-slider label{display:block;font-size:13px;color:var(--muted);letter-spacing:.14em}
+  .drag-hint{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid var(--gold);border-radius:999px;padding:3px 12px;
+    font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--gold-bright);
+    background:rgba(201,163,92,.10);white-space:nowrap;
+    animation:dragHintWiggle 1.6s ease-in-out infinite;
+    transition:opacity .45s ease,transform .45s ease,visibility .45s;
+  }
+  .drag-hint svg{width:16px;height:16px;flex:0 0 auto}
+  .drag-hint.hint-hide{opacity:0;visibility:hidden;transform:translateY(-4px);animation:none;pointer-events:none}
+  @keyframes dragHintWiggle{
+    0%,100%{transform:translateX(-4px)}
+    50%{transform:translateX(4px)}
+  }
+  .slider-wrap{position:relative}
+  .slider-tick{
+    position:absolute;top:50%;left:calc(18px + (100% - 36px) * var(--x,0));
+    width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);
+    background:var(--gold-dim);box-shadow:0 0 0 2px var(--ink);
+    pointer-events:none;z-index:2;transition:opacity .2s,background .2s;
+  }
+  .slider-tick.passed{background:#3a2c14}
+  .slider-tick.current{opacity:0}
+  .maint-slider input[type="range"]{
+    --p:0;
+    -webkit-appearance:none;appearance:none;
+    width:100%;height:44px;margin:0;background:transparent;cursor:pointer;display:block;
+  }
+  .maint-slider input[type="range"]::-webkit-slider-runnable-track{
+    height:6px;border-radius:999px;
+    background:linear-gradient(90deg,var(--gold-bright) 0,var(--gold) calc(18px + (100% - 36px) * var(--p)),#38322a calc(18px + (100% - 36px) * var(--p)));
+  }
+  .maint-slider input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;
+    width:36px;height:36px;margin-top:-15px;border-radius:50%;
+    border:2px solid var(--gold-bright);
+    background-color:var(--gold);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0c0a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 6.5 3.5 12l5 5.5M15.5 6.5l5 5.5-5 5.5'/%3E%3C/svg%3E");
+    background-position:center;background-size:20px 20px;background-repeat:no-repeat;
+    box-shadow:0 3px 10px rgba(0,0,0,.55),0 0 0 4px rgba(201,163,92,.18),0 0 18px rgba(227,192,122,.55);
+    cursor:grab;
+  }
+  .maint-slider input[type="range"]:active::-webkit-slider-thumb{
+    cursor:grabbing;
+    box-shadow:0 2px 8px rgba(0,0,0,.55),0 0 0 6px rgba(201,163,92,.24),0 0 24px rgba(227,192,122,.75);
+  }
+  .maint-slider input[type="range"]::-moz-range-track{
+    height:6px;border-radius:999px;background:#38322a;
+  }
+  .maint-slider input[type="range"]::-moz-range-progress{
+    height:6px;border-radius:999px;background:linear-gradient(90deg,var(--gold-bright),var(--gold));
+  }
+  .maint-slider input[type="range"]::-moz-range-thumb{
+    width:32px;height:32px;border-radius:50%;
+    border:2px solid var(--gold-bright);
+    background-color:var(--gold);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0c0a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.5 6.5 3.5 12l5 5.5M15.5 6.5l5 5.5-5 5.5'/%3E%3C/svg%3E");
+    background-position:center;background-size:20px 20px;background-repeat:no-repeat;
+    box-shadow:0 3px 10px rgba(0,0,0,.55),0 0 0 4px rgba(201,163,92,.18),0 0 18px rgba(227,192,122,.55);
+    cursor:grab;
+  }
+  .maint-slider input[type="range"]:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px;border-radius:999px}
   .maint-scale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+  .maint-scale span{transition:color .2s}
+  .maint-scale span.active{color:var(--gold-bright);font-weight:700}
+  @media (prefers-reduced-motion:reduce){
+    .drag-hint{animation:none}
+  }
   .maint-actions{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
   .maint-status{font-size:14px;color:var(--gold-bright);min-height:1.5em}
   .maint-facts{list-style:none;margin:0;padding:0}
@@ -667,7 +735,7 @@
   <div class="wrap">
     <div class="chapter reveal"><span class="no">Chapter 05</span><span class="rule"></span></div>
     <h2 class="reveal">回推維護，<em>同一批髮絲繼續用</em></h2>
-    <p class="sub reveal">頭髮會長，結會跟著往下滑。每 4 到 6 週回店一次，把結推回髮根，同一批髮絲重複使用，不必重新購買。每次 600–1,200 元，平均每天約 14–43 元。拖動滑桿，看看結的位置變化。</p>
+    <p class="sub reveal">頭髮會長，結會跟著往下滑。每 4 到 6 週回店一次，把結推回髮根，同一批髮絲重複使用，不必重新購買。每次 600–1,200 元，平均每天約 14–43 元。<strong class="drag-em">拖動滑桿</strong>，看看結的位置變化。</p>
 
     <div class="maint-grid">
       <div class="maint-demo reveal">
@@ -683,9 +751,18 @@
           </div>
         </div>
         <div class="maint-slider">
-          <label for="weekRange">施作後週數</label>
-          <input type="range" id="weekRange" min="0" max="6" step="1" value="0" />
-          <div class="maint-scale"><span>第 0 週</span><span>第 2 週</span><span>第 4 週</span><span>第 6 週</span></div>
+          <div class="maint-slider-head">
+            <label for="weekRange">施作後週數</label>
+            <span class="drag-hint" id="dragHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 6.5 3.5 12l5 5.5M15.5 6.5l5 5.5-5 5.5"/></svg>拖動滑桿試試看</span>
+          </div>
+          <div class="slider-wrap">
+            <input type="range" id="weekRange" min="0" max="6" step="1" value="0" />
+            <span class="slider-tick" data-week="0" style="--x:0" aria-hidden="true"></span>
+            <span class="slider-tick" data-week="2" style="--x:0.3333" aria-hidden="true"></span>
+            <span class="slider-tick" data-week="4" style="--x:0.6667" aria-hidden="true"></span>
+            <span class="slider-tick" data-week="6" style="--x:1" aria-hidden="true"></span>
+          </div>
+          <div class="maint-scale"><span data-week="0">第 0 週</span><span data-week="2">第 2 週</span><span data-week="4">第 4 週</span><span data-week="6">第 6 週</span></div>
         </div>
         <div class="maint-actions">
           <button type="button" class="btn btn-solid" id="pushBack">回店回推，推回髮根</button>
@@ -1000,8 +1077,20 @@
     strand.style.transform = "rotate(" + (-33 + i*11) + "deg)";
     fan.appendChild(strand);
   }
+  var dragHint = document.getElementById("dragHint");
+  var sliderTicks = document.querySelectorAll(".slider-tick");
+  var scaleLabels = document.querySelectorAll(".maint-scale span");
   function setWeek(w){
     weekNum.textContent = w;
+    range.style.setProperty("--p", String(w / 6));
+    sliderTicks.forEach(function(tick){
+      var tw = Number(tick.dataset.week);
+      tick.classList.toggle("passed", tw < w);
+      tick.classList.toggle("current", tw === w);
+    });
+    scaleLabels.forEach(function(label){
+      label.classList.toggle("active", Number(label.dataset.week) === w);
+    });
     var cm = (w * 0.5).toFixed(1).replace(/\.0$/,"");
     knot.style.top = (8 + w * 26) + "px";
     if (w === 0){
@@ -1014,6 +1103,7 @@
   }
   range.addEventListener("input", function(){
     maintStatus.textContent = "";
+    if (dragHint) dragHint.classList.add("hint-hide");
     setWeek(Number(range.value));
   });
   document.getElementById("pushBack").addEventListener("click", function(){
